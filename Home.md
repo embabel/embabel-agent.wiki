@@ -45,7 +45,7 @@ cd embabel-agent-examples/scripts/kotlin
 
 ### **📚 Reference & Support**
 - **[Configuration Reference](Configuration-Reference.md)** - Complete property reference and environment setup
-- **[Testing Guide](Testing-Guide.md)** - Unit testing, integration testing, and best practices  
+- **[Testing Guide](Testing-Guide)** - Unit testing, integration testing, and best practices  
 - **[Spring Integration & Auto-Configuration](Spring-Integration-AutoConfiguration.md)** - Deep dive into Spring Framework integration
 - **[Troubleshooting](Troubleshooting.md)** - Solutions to common issues and debugging tips
 - **[Development Environment Setup - Linux](Development-Environment-Setup-‐-Linux.md)** - Complete setup guide for Ubuntu/Linux
