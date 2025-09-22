@@ -71,7 +71,6 @@ For interactive agent development:
 
 ```kotlin
 @SpringBootApplication
-@EnableAgentShell
 class ShellAgentApplication
 
 fun main(args: Array<String>) {
@@ -97,7 +96,6 @@ Full-featured applications with multiple capabilities:
     loggingTheme = LoggingThemes.STAR_WARS,     // Fun themed logging
     mcpServers = [McpServers.DOCKER_DESKTOP]    // Enable MCP tools
 )
-@EnableAgentShell                               // Interactive shell
 class AdvancedAgentApplication
 
 fun main(args: Array<String>) {
@@ -405,9 +403,8 @@ embabel:
 ```kotlin
 @SpringBootTest
 @TestPropertySource(properties = [
-    "embabel.agent.platform.test.mockMode=true",
-    "embabel.agent.platform.models.ollama.enabled=false"  // Disable for testing
-])
+    "embabel.agent.platform.test.mockMode=true"
+    ])
 class AgentAutoConfigurationTest {
     
     @Autowired
