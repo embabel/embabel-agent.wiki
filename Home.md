@@ -33,10 +33,10 @@ cd embabel-agent-examples/scripts/kotlin
 ## 📚 Navigation Guide
 
 ### **🎯 Get Started**
-- **[Quick Start Guide](Quick-Start-Guide.md)** - Get running in 5 minutes with local or cloud models
-- **[Core Concepts](Core-Concepts.md)** - Goals, Actions, GOAP planning, and domain modeling
-- **[Development Guide](Development-Guide.md)** - Build sophisticated agents with step-by-step examples
-- **[Advanced Agent Patterns](Advanced-Agent-Patterns.md)** - Multi-agent systems, workflows, and enterprise patterns
+- **[Quick Start Guide](Quick-Start-Guide)** - Get running in 5 minutes with local or cloud models
+- **[Core Concepts](Core-Concepts)** - Goals, Actions, GOAP planning, and domain modeling
+- **[Development Guide](Development-Guide)** - Build sophisticated agents with step-by-step examples
+- **[Advanced Agent Patterns](Advanced-Agent-Patterns)** - Multi-agent systems, workflows, and enterprise patterns
 
 ### **📖 Core Documentation**
 - **[Main README](https://github.com/embabel/embabel-agent/blob/main/README.md)** - Complete framework overview with code examples
