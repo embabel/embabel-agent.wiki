@@ -41,18 +41,18 @@ cd embabel-agent-examples/scripts/kotlin
 ### **📖 Core Documentation**
 - **[Main README](https://github.com/embabel/embabel-agent/blob/main/README.md)** - Complete framework overview with code examples
 - **[API Documentation](https://docs.embabel.com/embabel-agent/api-docs/0.1.2-SNAPSHOT/)** - Detailed API reference
-- **[Spring Integration & Auto-Configuration](Spring-Integration-AutoConfiguration.md)** - Deep dive into Spring Framework integration
+- **[Spring Integration & Auto-Configuration](Spring-Integration-AutoConfiguration)** - Deep dive into Spring Framework integration
 
 ### **📚 Reference & Support**
-- **[Configuration Reference](Configuration-Reference.md)** - Complete property reference and environment setup
+- **[Configuration Reference](Configuration-Reference)** - Complete property reference and environment setup
 - **[Testing Guide](Testing-Guide)** - Unit testing, integration testing, and best practices  
-- **[Spring Integration & Auto-Configuration](Spring-Integration-AutoConfiguration.md)** - Deep dive into Spring Framework integration
-- **[Troubleshooting](Troubleshooting.md)** - Solutions to common issues and debugging tips
-- **[Development Environment Setup - Linux](Development-Environment-Setup-‐-Linux.md)** - Complete setup guide for Ubuntu/Linux
+- **[Spring Integration & Auto-Configuration](Spring-Integration-AutoConfiguration)** - Deep dive into Spring Framework integration
+- **[Troubleshooting](Troubleshooting)** - Solutions to common issues and debugging tips
+- **[Development Environment Setup - Linux](Development-Environment-Setup-‐-Linux)** - Complete setup guide for Ubuntu/Linux
 
 ### **🔧 Framework Development & Roadmap**
-- **[Framework Development](Framework-Development.md)** - Architecture, implementation plans, and contribution guidelines
-- **[Feature Roadmap](Feature-Roadmap.md)** - Upcoming features and release timeline
+- **[Framework Development](Framework-Development)** - Architecture, implementation plans, and contribution guidelines
+- **[Feature Roadmap](Feature-Roadmap)** - Upcoming features and release timeline
 
 ### **🏗️ Architecture Concepts**
 
