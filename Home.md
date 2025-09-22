@@ -40,7 +40,7 @@ cd embabel-agent-examples/scripts/kotlin
 
 ### **📖 Core Documentation**
 - **[Main README](https://github.com/embabel/embabel-agent/blob/main/README.md)** - Complete framework overview with code examples
-- **[API Documentation](https://docs.embabel.com/embabel-agent/guide/0.1.2-SNAPSHOT/)** - Detailed API reference
+- **[API Documentation](https://docs.embabel.com/embabel-agent/api-docs/0.1.2-SNAPSHOT/)** - Detailed API reference
 - **[Spring Integration & Auto-Configuration](Spring-Integration-AutoConfiguration.md)** - Deep dive into Spring Framework integration
 
 ### **📚 Reference & Support**
