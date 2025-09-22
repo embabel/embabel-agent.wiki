@@ -119,8 +119,6 @@ export AWS_REGION=us-east-1
 export AWS_ACCESS_KEY_ID=your_aws_access_key
 export AWS_SECRET_ACCESS_KEY=your_aws_secret_key
 
-# For examples that demonstrate cloud features
-export EMBABEL_API_KEY=brahmsian  
 ```
 
 ### **Docker Desktop MCP**
