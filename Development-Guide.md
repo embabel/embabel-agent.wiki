@@ -33,7 +33,6 @@ ollama serve
 
 ```kotlin
 @SpringBootApplication
-@EnableAgents  // Automatically discovers Ollama models
 class LocalFirstApplication
 
 fun main(args: Array<String>) {
