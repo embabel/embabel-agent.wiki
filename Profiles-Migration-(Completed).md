@@ -1,5 +1,8 @@
 # Profiles Migration Guide: From Profile-Based to Property-Based Configuration
 
+Section covers completed development activity for tracking purposes.
+
+
 ## Table of Contents
 
 ### **Getting Started**
