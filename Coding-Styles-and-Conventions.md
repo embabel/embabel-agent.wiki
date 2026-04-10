@@ -20,7 +20,7 @@ abstract class HandlerInterceptorAdapter implements HandlerInterceptor {
     public void afterCompletion(...) {}
 }
 ``` 
-With default, adapter classes became unnecessary
+With _default_, adapter classes became unnecessary
 
 Now you can do:
 
