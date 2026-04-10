@@ -20,7 +20,7 @@ abstract class HandlerInterceptorAdapter implements HandlerInterceptor {
     public void afterCompletion(...) {}
 }
 ``` 
-With ```default```, adapter classes became unnecessary.
+With ```default```, adapter classes became unnecessary. Note, in kotlin, default-keyword is not required.
 
 Now you can do:
 
