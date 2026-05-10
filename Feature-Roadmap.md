@@ -7,9 +7,9 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
 | Release | Codename | Focus | Target Date | Status |
 |---------|----------|--------|-------------|---------|
 | **0.2.0** | Alice Springs | Stability & Core Features | ✅ **Released** | Complete |
-| **0.3.0** | Beltana | Media Support & Security | 📋 **In Progress** | Active Development |
+| **0.3.0** | Beltana | Media Support & Security | 📋 **Released** | Complette |
 | **0.4.0** | Curdimurka | Performance & Tooling | 🔄 **Planned** | Next Up |
-| **0.5.0** | Darwin | Streaming & Advanced APIs | 🔮 **Future** | Design Phase |
+| **0.5.0** | Darwin | Streaming & Advanced APIs | 🔮 **Future** | Streaming already completed |
 | **0.6.0** | Euroa | Discord & Social Integration | 🔮 **Future** | Concept |
 | **0.8.0** | Gundagai | Enterprise Features | 🔮 **Future** | Vision |
 | **1.0.0** | GA | Production Ready | 🚀 **Goal** | Major Milestone |
