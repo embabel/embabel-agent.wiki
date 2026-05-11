@@ -65,6 +65,19 @@ If none of `Simple`, `Default`, or `Impl` fit, prefer a descriptive name that re
 **Other conventions:**
 - `infoString` is the preferred name for a method returning human-readable information about an object. Implement the `HasInfoString` interface.
 
+### Tests Naming conventions
+
+- Backticks: Enclosing names in backticks (e.g., `it returns the first location`) is a valid way to write expressive test names.
+- Use lowerCase for tests functions
+
+```
+     @Test
+    fun `should bind ranking properties correctly`() {
+    ...........................................
+   }
+
+```
+
 ### General Code Quality
 - Emphasize readability and maintainability over cleverness.
 - Comment anything non-obvious. Use descriptive names to reduce the need for trivial comments.
