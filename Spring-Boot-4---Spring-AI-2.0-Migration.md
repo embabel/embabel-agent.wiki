@@ -1,5 +1,3 @@
-# Spring Boot 4 / Spring AI 2.0 Migration
-
 Comprehensive write-up of the platform upgrade that brought the agent stack
 from Spring Boot 3.x onto the Boot 4 line.
 
