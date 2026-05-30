@@ -1,3 +1,5 @@
+# Spring Boot 4 / Spring AI 2.0 Migration
+
 Comprehensive write-up of the platform upgrade that brought the agent stack
 from Spring Boot 3.x onto the Boot 4 line.
 
@@ -344,7 +346,170 @@ assertThrows<IllegalStateException?> { ... }
 assertThrows<IllegalStateException> { ... }
 ```
 
-### 5.8 Bedrock uses `JsonMapper`
+### 5.8 Jackson 3 Kotlin module: missing primitives no longer get zero-defaulted
+
+Jackson 2's `kotlin-module-kotlin` quietly defaulted missing `Int` / `Long` /
+`Double` (etc.) constructor parameters to their primitive zero values via
+`KotlinValueInstantiator`'s lenient lookup. Jackson 3 is **strict**: any
+non-nullable Kotlin parameter that's missing from the input AND lacks an
+explicit default throws:
+
+```
+MismatchedInputException: Missing required creator property 'birthYear' (index 3)
+```
+
+If you relied on the old behaviour, the fix is per-class: add an explicit
+default to the data class.
+
+```kotlin
+// Jackson 2: missing birthYear silently became 0
+data class Person(val name: String, val birthYear: Int)
+
+// Jackson 3: add the default explicitly
+data class Person(val name: String, val birthYear: Int = 0)
+```
+
+`NamedEntityHydrationTest.toTypedInstance uses default for missing primitive
+field` was renamed and updated to verify the new graceful-null contract —
+the production `NamedEntityData.toTypedInstance` already caught the exception
+and returned null.
+
+### 5.9 Micrometer Tracing: observation names no longer kebab-cased
+
+Micrometer Tracing 1.x's `OtelTracer` bridge normalized observation names to
+kebab-case before handing them to OpenTelemetry (`"ChatClient"` → span name
+`"chat-client"`). Micrometer Tracing **1.15+** (the version Spring Boot 4
+brings in) **dropped this normalization** — observation names now flow
+through to OTel span names verbatim.
+
+If you have tests asserting on span names by hard-coded kebab-case, update
+them to the raw observation name. `ObservabilityToolCallbackIntegrationTest`
+in `embabel-agent-observability-autoconfigure` was one such site.
+
+### 5.10 Spring AI 2.0 Bedrock proxy chat autoconfig requires a `ToolCallingManager` bean
+
+Spring AI 2.0's `org.springframework.ai.model.bedrock.converse.autoconfigure.BedrockConverseProxyChatAutoConfiguration`
+adds a `ToolCallingManager` autowire to its `bedrockProxyChatModel` factory method
+(parameter 4). Spring AI 2.0 ships **no autoconfig** that creates a default
+`ToolCallingManager` bean — apps either expose one explicitly or fall back to
+building one inline per call site (which embabel does in every model factory).
+
+`AgentBedrockAutoConfiguration` now exposes a default
+`@Bean @ConditionalOnMissingBean ToolCallingManager`, satisfying the Spring AI Bedrock
+proxy chat autoconfig (and any other Spring AI bean that wants to wire in the same
+shared manager). Downstream apps that already provide their own `ToolCallingManager`
+bean will keep using theirs — the `@ConditionalOnMissingBean` defers to user config.
+If a future Spring AI release ships a default `ToolCallingManager` autoconfig, we'll
+drop this bean.
+
+### 5.11 Kotlin null-checks fire on `@NullMarked` Java getters that actually return null
+
+`-Xjspecify-annotations=ignore` (see §3.4) silences JSpecify *warnings* but doesn't
+change Kotlin K2's type inference for `@NullMarked` packages. Methods like
+`OpenAiChatOptions.getTemperature()` are bytecode-typed `java.lang.Double` but
+Kotlin treats them as non-null `Double` because the containing package is
+`@NullMarked`. Direct property access on a runtime-null return throws:
+
+```
+java.lang.NullPointerException: getTemperature(...) must not be null
+```
+
+Two simple workarounds — both safe, both bypass the inferred-non-null check:
+
+```kotlin
+// 1) Read through a nullable local
+val temperature: Double? = options.temperature
+assertNull(temperature)
+
+// 2) Or cast explicitly
+assertNull(options.temperature as Double?)
+```
+
+`Gpt5ChatOptionsConverterTest.ignores temperature` and
+`respects non-temperature options` use option 1.
+
+### 5.12 openai-java 4.36 eagerly validates `baseUrl`
+
+`OpenAIOkHttpClient.builder().baseUrl(s).build()` in openai-java 4.36 (used by
+Spring AI 2.0) parses the URL eagerly and routes through
+`AzureUrlCategory.categorizeBaseUrl`, which NPEs (`host must not be null`) on
+strings that don't have a valid host segment. Spring AI 1.x's `OpenAiApi.Builder`
+accepted any string. If you have tests passing sentinel strings like `"foobar"`
+to verify ctor wiring, switch them to a syntactically-valid URL like
+`http://foobar.example` (the URL doesn't need to be reachable, just parseable).
+
+### 5.13 openai-java 4.x endpoint routing in mock servers
+
+The openai-java SDK may route requests to either `/v1/chat/completions` or
+`/v1/responses` (the new "Responses API") depending on which method on the
+client you call (`client.chat().completions().create(...)` vs.
+`client.responses().create(...)`). Spring AI 2.0's `OpenAiChatModel` uses chat
+completions, but mock-HTTP tests that rely on a specific path are brittle to
+internal SDK routing changes. Prefer a wildcard root handler:
+
+```kotlin
+server.createContext("/") { exchange ->
+    // respond to any path the SDK chose
+}
+```
+
+`OpenAiCompatibleModelFactoryBuildValidatedTest` uses this pattern after
+seeing 404s from `/v1/chat/completions`-specific handlers under openai-java 4.36.
+
+### 5.14 anthropic-java `Usage.Builder` requires every nested Optional field be touched
+
+`com.anthropic.models.messages.Usage.Builder.build()` calls
+`Check.checkRequired(name, ...)` on every nested object field (not just the scalars).
+That means **even fields typed `Optional<...>` must be explicitly assigned** —
+default-uninitialized is a build-time failure:
+
+```
+java.lang.IllegalStateException: `cacheCreation` is required, but was not set
+    at com.anthropic.core.Check.checkRequired(Check.kt:12)
+    at com.anthropic.models.messages.Usage$Builder.build(Usage.kt:465)
+```
+
+`Optional.empty()` satisfies the check — the SDK distinguishes "never set" from
+"set to absent":
+
+```kotlin
+AnthropicSdkUsage.builder()
+    .inputTokens(100L)
+    .outputTokens(50L)
+    .cacheCreationInputTokens(0L)
+    .cacheReadInputTokens(0L)
+    // Required even though the type is Optional<...>:
+    .cacheCreation(Optional.empty())
+    .inferenceGeo(Optional.empty())
+    .serverToolUse(Optional.empty())
+    .serviceTier(Optional.empty())
+    .build()
+```
+
+`UsageExtensionsTest.anthropicUsage(...)` follows this pattern. Any other code
+constructing a test/fixture `Usage` needs the same treatment.
+
+### 5.15 Spring 7 `RestClient` Kotlin `body<T>()` adds a `.hint(KType, …)` step
+
+Spring 7's `org.springframework.web.client.body` reified-Kotlin extension now
+invokes `.hint(KType, T)` on `ResponseSpec` **before** calling `.body(...)`,
+so HTTP message converters can pick up the Kotlin reified-generic type
+(useful for things like `body<List<MyType>>()` which lose the inner type to
+Java erasure otherwise).
+
+Production code is unaffected — the runtime SDK still does the right thing.
+But **MockK-style test chains that stub `retrieve()` → `body(...)` will
+break** because the un-stubbed `.hint(...)` call returns null and the chain
+collapses. Add a single line to keep the chain alive:
+
+```kotlin
+every { mockResponseSpec.hint(any(), any()) } returns mockResponseSpec
+```
+
+`OllamaModelsConfigTest` had five failing tests for this reason; the stub
+above fixes all of them.
+
+### 5.16 Bedrock uses `JsonMapper`
 
 `BedrockModelsConfig` now uses `tools.jackson.databind.json.JsonMapper.builder().build()`
 explicitly. Spring AI 2.0's Bedrock client expects a Jackson 3 `JsonMapper`,
