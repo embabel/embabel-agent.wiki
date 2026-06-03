@@ -4,6 +4,12 @@
 
 This document explains how to integrate Embabel agents with Spring MVC to create **Human-in-the-Loop (HITL)** workflows. The pattern allows agents to pause execution, wait for user input via HTTP REST APIs, and then resume processing with the user's response.
 
+## Reference
+
+```
+https://github.com/embabel/embabel-agent/blob/main/embabel-agent-api/src/test/kotlin/com/embabel/agent/api/hitl/WaitForMvcIntegrationTest.kt
+```
+
 ---
 
 ## 1. Agent Behavior with waitFor()
