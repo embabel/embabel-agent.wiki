@@ -487,17 +487,17 @@ logging.level.com.embabel=DEBUG
 logging.level.com.embabel.agent.spi=DEBUG
 logging.level.com.embabel.agent.config=DEBUG
 
-### Enable LLM Logging
+# For Spring AI integration
+logging.level.org.springframework.ai=DEBUG
+```
+
+
+### **Enable LLM Logging**
 Example - Anthropic:
 
 ```
 ANTHROPIC_LOG=debug mvn test -pl embabel-agent-autoconfigure/models/embabel-agent-anthropic-autoconfigure  -Dtest=LlmAnthropicCachingIT#testSystemPromptCaching
 ```
-
-# For Spring AI integration
-logging.level.org.springframework.ai=DEBUG
-```
-
 ### **Verbose Shell Commands**
 
 ```bash
