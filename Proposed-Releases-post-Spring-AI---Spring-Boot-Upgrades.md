@@ -21,7 +21,7 @@
   - #334 Improve naming of generated actions using pattern functions
   - #1731 JinjavaTemplateRenderer enables nested interpretation — template injection when interpolating untrusted text
 
-  **2.0.3**(5 open)
+  **2.0.3** (5 open)
 
   - #1813 createObject with Google GenAI thinking fails: answer JSON never selected from multi-part response
   - #1810 Z.ai: restore reasoning/thinking control via OpenAI-compatible reasoning_content
@@ -29,7 +29,7 @@
   - #1884 VictoolsSchemaGenerator does not honor nested Jackson annotations for parameter serialization
   - #1822 ScriptTool cannot execute model-authored source
 
-  **2.0.4**(7 open)
+  **2.0.4** (7 open)
 
   - #1550 Dynamic Handling of ConfirmationRequest and ConfirmationResponse
   - #1479 Allow dynamic tool registration / unregistration
@@ -48,7 +48,7 @@
   - #1720 Upgrade to Spring Shell 4.x
   - #1033 Create GitHub Action to automate Maven Central deployment
 
-  **2.0.6**(7 open)
+  **2.0.6** (7 open)
 
   - #978 Add validation mechanism that does not require JSR-380 annotations
   - #1756 Evolving Mode
@@ -68,7 +68,7 @@
   - #312 Web endpoint taking payload to kick off agentic flow
   - #301 Web form binding
 
-  **2.0.8**(3 open)
+  **2.0.8** (3 open)
 
   - #818 Spring Security integration
   - #580 Conform to new A2A TCK
