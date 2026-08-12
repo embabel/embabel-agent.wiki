@@ -305,6 +305,25 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
    - Submit PRs for smaller features
    - Help with documentation
    - Test beta releases
+### **Feature Prioritization Criteria**
+
+**High Priority:**
+- **Security and stability** improvements
+- **Developer experience** enhancements  
+- **Performance** optimizations
+- **Breaking bug** fixes
+
+**Medium Priority:**
+- **New platform integrations**
+- **Advanced features** with clear use cases
+- **Community-requested** functionality
+
+**Lower Priority:**
+- **Nice-to-have** features
+- **Experimental** capabilities
+- **Platform-specific** optimizations
+
+---
 
 ## Post Spring Boot - Spring AI Ugrade Releases
  ---
@@ -386,25 +405,6 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   ---
   Ongoing: #29 Maintain proper test coverage
 
-### **Feature Prioritization Criteria**
-
-**High Priority:**
-- **Security and stability** improvements
-- **Developer experience** enhancements  
-- **Performance** optimizations
-- **Breaking bug** fixes
-
-**Medium Priority:**
-- **New platform integrations**
-- **Advanced features** with clear use cases
-- **Community-requested** functionality
-
-**Lower Priority:**
-- **Nice-to-have** features
-- **Experimental** capabilities
-- **Platform-specific** optimizations
-
----
 
 ## 🎯 **Contributing to the Roadmap**
 
