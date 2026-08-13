@@ -327,7 +327,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
 
 ## Post Spring Boot - Spring AI Ugrade Releases
  ---
- **2.0.0** (10 open)
+ **1.5.1** (10 open)
 
   - #1799 Rationalize Thinking in Streaming mode
   - #1790 Rationalise Thinking Prompt Behavior
@@ -340,7 +340,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #1899 BYOK: a model-name typo is indistinguishable from an absent key at startup
   - #1897 Collapse the duplicated blank-API-key check onto requireUsableApiKey
 
- **2.0.1** (6 open)
+ **1.5.2** (6 open)
 
   - #1610 Feature request: OpenAI Responses API support
   - #1796 Method with AchieveGoal annotation but without Action annotation is not throwing expected exception
@@ -349,7 +349,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #334 Improve naming of generated actions using pattern functions
   - #1731 JinjavaTemplateRenderer enables nested interpretation — template injection when interpolating untrusted text
 
-  **2.0.2** (5 open)
+  **1.5.3** (5 open)
 
   - #1813 createObject with Google GenAI thinking fails: answer JSON never selected from multi-part response
   - #1810 Z.ai: restore reasoning/thinking control via OpenAI-compatible reasoning_content
@@ -357,7 +357,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #1884 VictoolsSchemaGenerator does not honor nested Jackson annotations for parameter serialization
   - #1822 ScriptTool cannot execute model-authored source
 
-  **2.0.3** (7 open)
+  **1.5.4** (7 open)
 
   - #1550 Dynamic Handling of ConfirmationRequest and ConfirmationResponse
   - #1479 Allow dynamic tool registration / unregistration
@@ -367,7 +367,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #78 Enrich ProcessOptions with QoS
   - #1211 Creating an initializer for Embabel
 
-  **2.0.4** (6 open)
+  **1.5.5** (6 open)
 
   - #1868 Guardrails — MLCommons Safety Standards Generalization
   - #1585 Design: Capability-based model abstraction
@@ -376,7 +376,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #1720 Upgrade to Spring Shell 4.x
   - #1033 Create GitHub Action to automate Maven Central deployment
 
-  **2.0.5** (7 open)
+  **1.5.6** (7 open)
 
   - #978 Add validation mechanism that does not require JSR-380 annotations
   - #1756 Evolving Mode
@@ -386,7 +386,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #1692 Add AI-coding-agent friendly docs entrypoints such as llms.txt
   - #325 Add FileToolStats
 
-  **2.0.6**(7 open)
+  **1.5.7*(7 open)
 
   - #302 Semantic validation of FormSubmission
   - #355 Move Kotlin DSL chain/aggregate APIs onto same workflow builder as Java
@@ -396,7 +396,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #312 Web endpoint taking payload to kick off agentic flow
   - #301 Web form binding
 
-  **2.0.7** (3 open)
+  **1.5.8** (3 open)
 
   - #818 Spring Security integration
   - #580 Conform to new A2A TCK
