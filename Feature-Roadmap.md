@@ -386,7 +386,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
   - #1692 Add AI-coding-agent friendly docs entrypoints such as llms.txt
   - #325 Add FileToolStats
 
-  **1.5.7**(7 open)
+  **1.5.7** (7 open)
 
   - #302 Semantic validation of FormSubmission
   - #355 Move Kotlin DSL chain/aggregate APIs onto same workflow builder as Java
