@@ -403,7 +403,7 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
  - #978 Add validation mechanism that does not require JSR-380 annotations
  - #1756 Evolving Mode
  - #42 Multimodal output support
-- #706 Support defaults for form binding
+ - #706 Support defaults for form binding
 
   ---
   Ongoing: #29 Maintain proper test coverage
