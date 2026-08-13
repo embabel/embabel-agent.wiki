@@ -327,26 +327,27 @@ Comprehensive roadmap of planned features and improvements for the Embabel Agent
 
 ## Post Spring Boot - Spring AI Ugrade Releases
  ---
- **1.5.1** (10 open)
+ **1.5.1** (8 open)
 
   - #1799 Rationalize Thinking in Streaming mode
   - #1790 Rationalise Thinking Prompt Behavior
   - #1900 supportsStreaming() sends a live prompt to the provider on every call
   - #1889 LLM roles should resolve through an SPI to a materialized LlmService, not a static role→model map
   - #1811 DeepSeek/GoogleGenAi: wire core. retry RetryTemplate to avoid model-level double-retry
-  - #1834 Two agents using the same goal name: one goal is silently dropped
-  - #1741 Improve warning message when Agent does not meet criteria to register
   - #1898 Promote SwitchableEmbeddingService and the reindex flow into the framework
   - #1899 BYOK: a model-name typo is indistinguishable from an absent key at startup
   - #1897 Collapse the duplicated blank-API-key check onto requireUsableApiKey
 
- **1.5.2** (5 open)
+ **1.5.2** (7 open)
  
   - #1796 Method with AchieveGoal annotation but without Action annotation is not throwing expected exception
   - #555 Raise event on LLM failure
   - #195 Action should be able to specify delay policy
   - #334 Improve naming of generated actions using pattern functions
   - #1731 JinjavaTemplateRenderer enables nested interpretation — template injection when interpolating untrusted text
+  - #1834 Two agents using the same goal name: one goal is silently dropped
+  - #1741 Improve warning message when Agent does not meet criteria to register
+
 
   **1.5.3** (4 open)
 
