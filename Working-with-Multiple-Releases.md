@@ -1,6 +1,6 @@
 # Introduction
 
-Embabel supports both Spring Boot 3.5.x using on Spring AI 1.x and Spring Boot 4.0.x using Spring AI 2.0.x . New development, bug fixes and releases happen in branches `1.0.x` and `1.5.x` respectfully. Branch `2.0.0` is reserved for forward-looking work towards the release of Embabel  v.2.0.0.
+Embabel supports both Spring Boot 3.5.x using on Spring AI 1.x and Spring Boot 4.0.x using Spring AI 2.0.x . New development, bug fixes and releases in Embable happen in branches `1.0.x` and `1.5.x` respectfully. Embabel branch `2.0.0` is reserved for forward-looking work towards the release of Embabel  v.2.0.0.
 
 # Principles
 
