@@ -1,3 +1,17 @@
+# Introduction
+
+Embabel supports both Spring Boot 3.5.x using on Spring AI 1.x and Spring Boot 4.0.x using Spring AI 2.0.x . New development, bug fixes and releases happen in branches `1.0.x` and `1.5.x` respectfully. Branch `2.0.0` is reserved for forward-looking work towards the release of Embabel  v.2.0.0.
+
+# Principles
+
+## Bug fixes
+
+1. Report and fix issues against the version of Embabel where the issue was first found.
+2. Merge the fix to main.
+3. Down-merge or backport the fix to the active release branches.
+
+This processes of propagation of changes minimizes rework and minimizes merge conflicts.
+
 # Main Branch
 
 **Main Branch** - Reserved for Spring 2.x Dev stream
