@@ -170,6 +170,14 @@ public void shouldCreateCorrectPromptForWriteup() {
 - **[GitHub Issues](https://github.com/embabel/embabel-agent/issues)** - Bug reports and feature requests
 - **[GitHub Discussions](https://github.com/embabel/embabel-agent/discussions)** - Community discussions and Q&A
 
+## Contributions
+
+Contributions are welcome. Contribute to the source code, documentation, and wiki.
+Open a discussion, raise an issue / PR.
+Please thoroughly explain the issue,PR and ensure it can be readable / understandable by software engineers (with the understanding that the initial write-up can be compiled by a coding agent).
+It's very important that code has sufficient explanation of the logic — in the very end, code will be analyzed by an engineer, who will judge code quality, including how self-documented it is. 
+KDOCs / JavaDocs produced by the coding agent need to be carefully vetted.
+
 ## 🎯 Real-World Example
 
 **[Tripper Travel Planner](https://github.com/embabel/tripper)** - A complete travel planning agent that demonstrates:
