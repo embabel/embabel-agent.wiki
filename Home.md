@@ -178,6 +178,30 @@ Please thoroughly explain the issue,PR and ensure it can be readable / understan
 It's very important that code has sufficient explanation of the logic — in the very end, code will be analyzed by an engineer, who will judge code quality, including how self-documented it is. 
 KDOCs / JavaDocs produced by the coding agent need to be carefully vetted.
 
+Suggested Issue Format, patterned after Spring:
+
+```
+Please do a quick search on GitHub issues first; there might already be a duplicate issue for the one you are about to create.
+If the bug is trivial, just go ahead and create the issue. Otherwise, please take a few moments and fill in the following sections:
+
+**Bug description**
+A clear and concise description of what the bug is about.
+
+**Environment**
+Please provide as many details as possible: Spring AI version, Java version, which vector store you use, if any, etc
+
+**Steps to reproduce**
+Steps to reproduce the issue.
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Minimal Complete Reproducible example**
+Please provide a failing test or a minimal complete verifiable example that reproduces the issue.
+Bug reports that are reproducible will take priority in resolution over reports that are not reproducible.
+
+```
+
 ## 🎯 Real-World Example
 
 **[Tripper Travel Planner](https://github.com/embabel/tripper)** - A complete travel planning agent that demonstrates:
